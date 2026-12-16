@@ -3,7 +3,7 @@
   fig1_speed_memory   throughput and peak GPU memory vs batch size, per precision
   fig2_where_cost     (a) rare-minus-common F1 gap with 95% interval  (b) flip rate by FP32 margin
 
-Writes figures/<name>.pdf (for the report) and .png (for slides/README).
+Writes figures/<name>.pdf and .svg (vector, for the report) and .png (slides, README).
 
 Usage:  python scripts/make_figures.py --timing 12126225 --quality 12145703
 """
@@ -36,9 +36,9 @@ plt.rcParams.update({
 def save(fig, name: str) -> None:
     out = Path("figures")
     out.mkdir(exist_ok=True)
-    for ext in ("pdf", "png"):
+    for ext in ("pdf", "png", "svg"):
         fig.savefig(out / f"{name}.{ext}")
-    print(f"wrote figures/{name}.pdf/.png")
+    print(f"wrote figures/{name}.pdf/.png/.svg")
 
 
 def fig_speed_memory(timing_run: str) -> None:
